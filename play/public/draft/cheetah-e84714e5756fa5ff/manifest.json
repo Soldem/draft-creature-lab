@@ -1,0 +1,68 @@
+{
+  "id": "cheetah-e84714e5756fa5ff",
+  "preset": "cheetah",
+  "parameters": {
+    "preset": "cheetah",
+    "lengthScale": 1.0,
+    "legScale": 1.0
+  },
+  "xmlUrl": "/draft/cheetah-e84714e5756fa5ff/quadruped.xml",
+  "meshUrl": "/draft/cheetah-e84714e5756fa5ff/torso_mesh.stl",
+  "manifestUrl": "/draft/cheetah-e84714e5756fa5ff/manifest.json",
+  "massKg": 32.63809926450245,
+  "resolvedParameters": {
+    "torso_lx": 0.52,
+    "torso_ly": 0.2,
+    "torso_lz": 0.18,
+    "upper_leg_link_length": 0.25,
+    "lower_leg_link_length": 0.23,
+    "hip_roll_link_length": 0.1,
+    "shoulder_width": 0.16,
+    "L_motor_effort": 72.0,
+    "L_motor_velocity": 40.0
+  },
+  "provenance": {
+    "generator": "Draft RobotGenerator",
+    "repository": "https://github.com/davidhnguyen2000/draft",
+    "revision": "3b03e144735098ef94b938e85756806f45628f83",
+    "packageVersion": "0.1.0",
+    "robot": "quadruped",
+    "strict": true,
+    "allowHypothetical": false,
+    "generation": "Official experiment YAML plus bounded dimension overrides; regenerated MJCF and torso mesh",
+    "controller": "No learned controller is created or certified by this endpoint",
+    "presetFile": "experiments\\quadruped_variants\\cheetah.yaml",
+    "presetSha256": "d04641bf4fb19f3c7b7ef09b3b5753abff49b8169a0270b8b239311fcd23160d"
+  },
+  "validation": {
+    "massKg": 32.63809926450245,
+    "nq": 19,
+    "nv": 18,
+    "actuators": 0,
+    "hingeJoints": 12,
+    "bodies": 22,
+    "mujocoVersion": "4.1.0",
+    "finiteSteps": 250,
+    "simulationSeconds": 0.5000000000000003,
+    "validationScope": "CPU compile and finite unactuated scene steps; not a locomotion or hardware validation"
+  },
+  "warnings": [
+    "[L]: torque density 65 Nm/kg is above the QDD p90 (64 Nm/kg) — best-in-class territory.",
+    "[L]: power density 655 W/kg is above the QDD p90 (532 W/kg) — best-in-class territory.",
+    "fl_roll_link_link: to weigh its 0.202 kg share of the hip_link trend inside the actuators it joins, the member's density is 7439 kg/m³ against the class's 676",
+    "fl_upper_leg_link_link: to weigh its 0.486 kg share of the thigh trend inside the actuators it joins, the member's density is 1860 kg/m³ against the class's 345",
+    "fr_roll_link_link: to weigh its 0.202 kg share of the hip_link trend inside the actuators it joins, the member's density is 7439 kg/m³ against the class's 676",
+    "fr_upper_leg_link_link: to weigh its 0.486 kg share of the thigh trend inside the actuators it joins, the member's density is 1860 kg/m³ against the class's 345",
+    "rl_roll_link_link: to weigh its 0.202 kg share of the hip_link trend inside the actuators it joins, the member's density is 7439 kg/m³ against the class's 676",
+    "rl_upper_leg_link_link: to weigh its 0.486 kg share of the thigh trend inside the actuators it joins, the member's density is 1860 kg/m³ against the class's 345",
+    "rr_roll_link_link: to weigh its 0.202 kg share of the hip_link trend inside the actuators it joins, the member's density is 7439 kg/m³ against the class's 676",
+    "rr_upper_leg_link_link: to weigh its 0.486 kg share of the thigh trend inside the actuators it joins, the member's density is 1860 kg/m³ against the class's 345"
+  ],
+  "assetSha256": {
+    "quadruped.xml": "429009dac7ff45498acb7991943c900cc34f601bb1af4f410bff82e3c27bd17c",
+    "torso_mesh.stl": "a85f948c6ec69f0f76641bce03caa8b0039a50bc513177665939a088b208a444",
+    "scene.xml": "55642d2208622541cc86537ad3b18226d1c523941fa66b991825373ad88a99f5",
+    "parameters_resolved.yaml": "c1720742fa6554eda2ee331805922bf245bde28f5c879f126950bf352d8b4010",
+    "feasibility_report.yaml": "652072e6d22ea10dd807531625cb18b6ab4a5c84f612a1df06750751b0653057"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "giraffe-e37a0f97f0463c96",
+  "preset": "giraffe",
+  "parameters": {
+    "preset": "giraffe",
+    "lengthScale": 1.0,
+    "legScale": 1.0
+  },
+  "xmlUrl": "/draft/giraffe-e37a0f97f0463c96/quadruped.xml",
+  "meshUrl": "/draft/giraffe-e37a0f97f0463c96/torso_mesh.stl",
+  "manifestUrl": "/draft/giraffe-e37a0f97f0463c96/manifest.json",
+  "massKg": 91.26418031296197,
+  "resolvedParameters": {
+    "torso_lx": 0.64,
+    "torso_ly": 0.34,
+    "torso_lz": 0.33,
+    "upper_leg_link_length": 0.69,
+    "lower_leg_link_length": 0.61,
+    "hip_roll_link_length": 0.18,
+    "shoulder_width": 0.24,
+    "L_motor_effort": 332.0,
+    "L_motor_velocity": 3.93
+  },
+  "provenance": {
+    "generator": "Draft RobotGenerator",
+    "repository": "https://github.com/davidhnguyen2000/draft",
+    "revision": "3b03e144735098ef94b938e85756806f45628f83",
+    "packageVersion": "0.1.0",
+    "robot": "quadruped",
+    "strict": true,
+    "allowHypothetical": false,
+    "generation": "Official experiment YAML plus bounded dimension overrides; regenerated MJCF and torso mesh",
+    "controller": "No learned controller is created or certified by this endpoint",
+    "presetFile": "experiments\\quadruped_variants\\giraffe.yaml",
+    "presetSha256": "e807fd74e20af87743743ddc638ceb11f18af46faf6b561b45ad4d4e69e94e59"
+  },
+  "validation": {
+    "massKg": 91.26418031296197,
+    "nq": 19,
+    "nv": 18,
+    "actuators": 0,
+    "hingeJoints": 12,
+    "bodies": 22,
+    "mujocoVersion": "4.1.0",
+    "finiteSteps": 250,
+    "simulationSeconds": 0.5000000000000003,
+    "validationScope": "CPU compile and finite unactuated scene steps; not a locomotion or hardware validation"
+  },
+  "warnings": [
+    "[L]: power density 113 W/kg is above the Harmonic p90 (96 W/kg) — best-in-class territory.",
+    "fl_pitch_link_link: to weigh its 0.686 kg share of the thigh trend inside the actuators it joins, the member's density is 4200 kg/m³ against the class's 345",
+    "fl_roll_link_link: to weigh its 0.292 kg share of the hip_link trend inside the actuators it joins, the member's density is 1982 kg/m³ against the class's 676",
+    "fr_pitch_link_link: to weigh its 0.686 kg share of the thigh trend inside the actuators it joins, the member's density is 4200 kg/m³ against the class's 345",
+    "fr_roll_link_link: to weigh its 0.292 kg share of the hip_link trend inside the actuators it joins, the member's density is 1982 kg/m³ against the class's 676",
+    "rl_pitch_link_link: to weigh its 0.686 kg share of the thigh trend inside the actuators it joins, the member's density is 4200 kg/m³ against the class's 345",
+    "rl_roll_link_link: to weigh its 0.292 kg share of the hip_link trend inside the actuators it joins, the member's density is 1982 kg/m³ against the class's 676",
+    "rr_pitch_link_link: to weigh its 0.686 kg share of the thigh trend inside the actuators it joins, the member's density is 4200 kg/m³ against the class's 345",
+    "rr_roll_link_link: to weigh its 0.292 kg share of the hip_link trend inside the actuators it joins, the member's density is 1982 kg/m³ against the class's 676",
+    "trunk_mass_fraction = 0.405 is outside measured range (measured median 0.468, p10-p90 0.424-0.550, n=20 quadrupeds).",
+    "leg_length_m = 1.30 m is outside the 0.29-0.74 m range of the measured quadrupeds, so mass-vs-size is EXTRAPOLATED: the law predicts 260.8 kg and the design is 91.3 kg, outside 2σ. At 1.75x past the fitted range a ^2.47 law carries 4.0x of leverage on mass, so treat this as a sanity check and not as evidence."
+  ],
+  "assetSha256": {
+    "quadruped.xml": "64ad21f28e536299d939898a9f282fed0ecd20faa6923b4e66451c33531a20b4",
+    "torso_mesh.stl": "b2082ed08c0e2e45029d3201286bdbbc3cd714917ff7a78e42f10a3287f17525",
+    "scene.xml": "55642d2208622541cc86537ad3b18226d1c523941fa66b991825373ad88a99f5",
+    "parameters_resolved.yaml": "0d35eb09a6097f065f94940dc72953d105292c86c0a6bd86e058229483bf6a60",
+    "feasibility_report.yaml": "5cb923a24967ae2502273a817092de0b390b5ae78051db82f4c004e6990f8a5f"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "flower-2acbe71cdc7dc26c",
+  "preset": "flower",
+  "parameters": {
+    "preset": "flower",
+    "lengthScale": 1.0,
+    "legScale": 1.0
+  },
+  "xmlUrl": "/draft/flower-2acbe71cdc7dc26c/flower.xml",
+  "meshUrl": "/draft/flower-2acbe71cdc7dc26c/torso_mesh.stl",
+  "manifestUrl": "/draft/flower-2acbe71cdc7dc26c/manifest.json",
+  "massKg": 10.10891815621726,
+  "bodyPlan": {
+    "jointNames": [
+      "leg0_hip_yaw",
+      "leg0_hip_pitch",
+      "leg0_knee",
+      "leg1_hip_yaw",
+      "leg1_hip_pitch",
+      "leg1_knee",
+      "leg2_hip_yaw",
+      "leg2_hip_pitch",
+      "leg2_knee",
+      "leg3_hip_yaw",
+      "leg3_hip_pitch",
+      "leg3_knee",
+      "leg4_hip_yaw",
+      "leg4_hip_pitch",
+      "leg4_knee",
+      "leg5_hip_yaw",
+      "leg5_hip_pitch",
+      "leg5_knee"
+    ],
+    "footGeomNames": [
+      "leg0_lower_leg_link_sphere",
+      "leg1_lower_leg_link_sphere",
+      "leg2_lower_leg_link_sphere",
+      "leg3_lower_leg_link_sphere",
+      "leg4_lower_leg_link_sphere",
+      "leg5_lower_leg_link_sphere"
+    ],
+    "footSiteNames": [
+      "leg0_foot",
+      "leg1_foot",
+      "leg2_foot",
+      "leg3_foot",
+      "leg4_foot",
+      "leg5_foot"
+    ],
+    "nominalJointPositions": [
+      0.0,
+      0.15,
+      1.25,
+      0.0,
+      0.15,
+      1.25,
+      0.0,
+      0.15,
+      1.25,
+      0.0,
+      0.15,
+      1.25,
+      0.0,
+      0.15,
+      1.25,
+      0.0,
+      0.15,
+      1.25
+    ],
+    "poseRoles": {
+      "hipYawSuffix": "_hip_yaw",
+      "hipPitchSuffix": "_hip_pitch",
+      "kneeSuffix": "_knee",
+      "crouchDelta": [
+        0,
+        0.18,
+        0.2
+      ],
+      "waveLeg": "leg0",
+      "waveDelta": [
+        0,
+        -0.35,
+        0.35
+      ]
+    },
+    "nominalRootHeight": 0.273697804443
+  },
+  "resolvedParameters": {
+    "lengthScale": "Central housing radius and fixed radial mounts",
+    "legScale": "Coxa, upper and lower segment lengths; actuator sizes unchanged"
+  },
+  "provenance": {
+    "generator": "Draft RobotGenerator",
+    "repository": "https://github.com/davidhnguyen2000/draft",
+    "revision": "3b03e144735098ef94b938e85756806f45628f83",
+    "packageVersion": "0.1.0",
+    "robot": "flower",
+    "strict": true,
+    "allowHypothetical": false,
+    "generation": "Local six-legged specification compiled with Draft; direct torque motors and nominal stance added locally",
+    "controller": "No learned controller is created or certified by this endpoint",
+    "officialPreset": false,
+    "specificationSha256": {
+      "parameters.yaml": "957362a53907576b39d6f2bd70ec8aeafac6b34826187d5e2fe87ed8f329e8f3",
+      "tree.yaml": "86237e909eb979cfc0c4faa6c043ffceb7d68c00a95cff49eabb7a3085df96c7",
+      "mesh.yaml": "7212eb20464494c83bf752a4a7bf167d4f71aa131120af3e1945e73a12ce9a3c",
+      "generate.py": "3e668a78b8b5441a064b10d2c48d327022c07f80e68e78c6d6236f7c4325899b"
+    },
+    "massValidation": "No mass_composition_reference: structural densities and dimensions are stated assumptions, not validated against a flower population."
+  },
+  "validation": {
+    "scope": "MuJoCo model compile; gait validation is separate",
+    "nq": 25,
+    "nv": 24,
+    "actuators": 18,
+    "hingeJoints": 18,
+    "feet": 6
+  },
+  "warnings": [
+    "Custom morphology; structural masses and controller gains are engineering assumptions."
+  ],
+  "assetSha256": {
+    "flower.xml": "847f05f47ccaf9b8e6e386cb1a99250a3919c83684938cd42bf30c39af42194a",
+    "torso_mesh.stl": "30ee5fa14ad64e06ce10f5001d44938ee7a9f0e5ba89201338fd38ef93f621fc",
+    "scene.xml": "861d334b401a9a1b662169903ab9aa7096c74dde23346496e83ba0e17cb07df2",
+    "model-info.json": "9eb5e5c1c7d77300817f343c7913a54a9aa8a07dfe246aa9f48a7fd3639b88fa",
+    "parameters_resolved.yaml": "975eede6b646f31623640cea41c5e01610d4bf91ac5009036e3faee5897b0d6f",
+    "feasibility_report.yaml": "250bee1dab7ada8dbd985a8fe98c86edd48b64547e48148aad1d6ceb5afca306"
+  }
+}

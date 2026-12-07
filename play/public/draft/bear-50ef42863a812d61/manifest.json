@@ -1,0 +1,70 @@
+{
+  "id": "bear-50ef42863a812d61",
+  "preset": "bear",
+  "parameters": {
+    "preset": "bear",
+    "lengthScale": 1.0,
+    "legScale": 1.0
+  },
+  "xmlUrl": "/draft/bear-50ef42863a812d61/quadruped.xml",
+  "meshUrl": "/draft/bear-50ef42863a812d61/torso_mesh.stl",
+  "manifestUrl": "/draft/bear-50ef42863a812d61/manifest.json",
+  "massKg": 110.04996939582054,
+  "resolvedParameters": {
+    "torso_lx": 0.62,
+    "torso_ly": 0.46,
+    "torso_lz": 0.3,
+    "upper_leg_link_length": 0.38,
+    "lower_leg_link_length": 0.36,
+    "hip_roll_link_length": 0.18,
+    "shoulder_width": 0.38,
+    "L_motor_effort": 450.0,
+    "L_motor_velocity": 11.31
+  },
+  "provenance": {
+    "generator": "Draft RobotGenerator",
+    "repository": "https://github.com/davidhnguyen2000/draft",
+    "revision": "3b03e144735098ef94b938e85756806f45628f83",
+    "packageVersion": "0.1.0",
+    "robot": "quadruped",
+    "strict": true,
+    "allowHypothetical": false,
+    "generation": "Official experiment YAML plus bounded dimension overrides; regenerated MJCF and torso mesh",
+    "controller": "No learned controller is created or certified by this endpoint",
+    "presetFile": "experiments\\quadruped_variants\\bear.yaml",
+    "presetSha256": "6c27870b5b8485be8e9fe48c368199f244dd5b03f3fc1c1349f929acc71091cc"
+  },
+  "validation": {
+    "massKg": 110.04996939582054,
+    "nq": 19,
+    "nv": 18,
+    "actuators": 0,
+    "hingeJoints": 12,
+    "bodies": 22,
+    "mujocoVersion": "4.1.0",
+    "finiteSteps": 250,
+    "simulationSeconds": 0.5000000000000003,
+    "validationScope": "CPU compile and finite unactuated scene steps; not a locomotion or hardware validation"
+  },
+  "warnings": [
+    "[L]: torque density 129 Nm/kg is above the MidGear p90 (117 Nm/kg) — best-in-class territory.",
+    "[L]: power density 364 W/kg is above the MidGear p90 (362 W/kg) — best-in-class territory.",
+    "[M]: torque density 135 Nm/kg is above the MidGear p90 (117 Nm/kg) — best-in-class territory.",
+    "[M]: power density 442 W/kg is above the MidGear p90 (362 W/kg) — best-in-class territory.",
+    "fl_roll_link_link: to weigh its 0.301 kg share of the hip_link trend inside the actuators it joins, the member's density is 2587 kg/m³ against the class's 676",
+    "fl_upper_leg_link_link: to weigh its 1.240 kg share of the thigh trend inside the actuators it joins, the member's density is 765 kg/m³ against the class's 345",
+    "fr_roll_link_link: to weigh its 0.301 kg share of the hip_link trend inside the actuators it joins, the member's density is 2587 kg/m³ against the class's 676",
+    "fr_upper_leg_link_link: to weigh its 1.240 kg share of the thigh trend inside the actuators it joins, the member's density is 765 kg/m³ against the class's 345",
+    "rl_roll_link_link: to weigh its 0.301 kg share of the hip_link trend inside the actuators it joins, the member's density is 2587 kg/m³ against the class's 676",
+    "rl_upper_leg_link_link: to weigh its 1.240 kg share of the thigh trend inside the actuators it joins, the member's density is 765 kg/m³ against the class's 345",
+    "rr_roll_link_link: to weigh its 0.301 kg share of the hip_link trend inside the actuators it joins, the member's density is 2587 kg/m³ against the class's 676",
+    "rr_upper_leg_link_link: to weigh its 1.240 kg share of the thigh trend inside the actuators it joins, the member's density is 765 kg/m³ against the class's 345"
+  ],
+  "assetSha256": {
+    "quadruped.xml": "299f79cecdea2ff148c9123420351590104426be73be004075abff851ba1c38b",
+    "torso_mesh.stl": "80f4f2fa03c7174bd8da34d0a98efed8bf82538157b8ac65395abbfd9b1c44b0",
+    "scene.xml": "55642d2208622541cc86537ad3b18226d1c523941fa66b991825373ad88a99f5",
+    "parameters_resolved.yaml": "58bcb67a1517a4564aa1089da37d0f6fb0fd2fc14ad6909f7177548f3c6a0871",
+    "feasibility_report.yaml": "73f260369415a3bf98668c1dad08167f62e3cb0adf46c8a89b09d8eb94e5b94c"
+  }
+}

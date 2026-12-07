@@ -9,6 +9,8 @@ Missing/corrupt status is a normal available:false response; no job is started.
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 import argparse
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
@@ -32,6 +34,8 @@ import mujoco
 import numpy as np
 import yaml
 
+# --- ИСПРАВЛЕНИЕ: Добавляем путь к src внутри .deps/draft ---
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.deps' / 'draft' / 'src'))
 from draft.generation.generator import RobotGenerator
 
 import designs
@@ -85,16 +89,16 @@ class RequestError(ValueError):
 def source_revision() -> str:
     """Read repository metadata without invoking a shell or git process."""
     git = DRAFT / '.git'
-    head = (git / 'HEAD').read_text().strip()
+    head = (git / 'HEAD').read_text(encoding='utf-8').strip()
     if not head.startswith('ref: '):
         return head
     ref = head[5:]
     target = git / ref
     if target.is_file():
-        return target.read_text().strip()
+        return target.read_text(encoding='utf-8').strip()
     packed = git / 'packed-refs'
     if packed.is_file():
-        for line in packed.read_text().splitlines():
+        for line in packed.read_text(encoding='utf-8').splitlines():
             if line.endswith(' ' + ref):
                 return line.split()[0]
     return 'unknown'
@@ -105,11 +109,15 @@ def sha256(path: Path) -> str:
 
 
 def provenance() -> dict:
+    try:
+        version = importlib.metadata.version('draft-robots')
+    except importlib.metadata.PackageNotFoundError:
+        version = 'unknown'
     return {
         'generator': 'Draft RobotGenerator',
         'repository': 'https://github.com/davidhnguyen2000/draft',
         'revision': source_revision(),
-        'packageVersion': importlib.metadata.version('draft-robots'),
+        'packageVersion': version,
         'robot': 'quadruped',
         'strict': True,
         'allowHypothetical': False,
@@ -138,7 +146,7 @@ def normalized(payload: object) -> dict:
 
 def source_overlay(preset: str) -> tuple[Path, dict]:
     source = DRAFT / 'experiments/quadruped_variants' / f'{preset}.yaml'
-    return source, yaml.safe_load(source.read_text())
+    return source, yaml.safe_load(source.read_text(encoding='utf-8'))
 
 
 def identity(parameters: dict) -> str:
@@ -177,7 +185,7 @@ def evict_cache() -> None:
             continue
         manifest = directory / 'manifest.json'
         try:
-            item = json.loads(manifest.read_text())
+            item = json.loads(manifest.read_text(encoding='utf-8'))
             default = directory.name in protected
             entries.append((directory, manifest.stat().st_mtime, default))
         except (OSError, ValueError, KeyError):
@@ -224,7 +232,7 @@ def generate(payload: object) -> dict:
         destination = ASSETS / model_id
         manifest_path = destination / 'manifest.json'
         if manifest_path.is_file():
-            existing = json.loads(manifest_path.read_text())
+            existing = json.loads(manifest_path.read_text(encoding='utf-8'))
             if all((destination / name).is_file() and sha256(destination / name) == digest
                    for name, digest in existing.get('assetSha256', {}).items()) and existing.get('assetSha256'):
                 manifest_path.touch()
@@ -242,8 +250,8 @@ def generate(payload: object) -> dict:
                 with redirect_stdout(output_log), redirect_stderr(output_log):
                     RobotGenerator(ROBOT).generate(generated, params_override=overlay, strict=True)
                 checks = cpu_check(generated)
-                resolved = yaml.safe_load((generated / 'parameters_resolved.yaml').read_text())
-                feasibility = yaml.safe_load((generated / 'feasibility_report.yaml').read_text())
+                resolved = yaml.safe_load((generated / 'parameters_resolved.yaml').read_text(encoding='utf-8'))
+                feasibility = yaml.safe_load((generated / 'feasibility_report.yaml').read_text(encoding='utf-8'))
                 names = ['quadruped.xml', 'torso_mesh.stl', 'scene.xml', 'parameters_resolved.yaml', 'feasibility_report.yaml']
                 item = {
                     'id': model_id, 'preset': parameters['preset'], 'parameters': parameters,
@@ -260,7 +268,7 @@ def generate(payload: object) -> dict:
                     'warnings': feasibility.get('warnings', []),
                     'assetSha256': {name: sha256(generated / name) for name in names},
                 }
-                (generated / 'manifest.json').write_text(json.dumps(item, ensure_ascii=False, indent=2) + '\n')
+                (generated / 'manifest.json').write_text(json.dumps(item, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
                 # Publish only six known files; generation intermediates never become public.
                 for path in list(generated.iterdir()):
                     if path.name not in names + ['manifest.json']:
@@ -284,7 +292,7 @@ def generate_flower(parameters: dict) -> dict:
         destination = ASSETS / model_id
         manifest_path = destination / 'manifest.json'
         if manifest_path.is_file():
-            item = json.loads(manifest_path.read_text())
+            item = json.loads(manifest_path.read_text(encoding='utf-8'))
             if item.get('assetSha256') and all((destination / n).is_file() and sha256(destination / n) == h for n, h in item['assetSha256'].items()):
                 manifest_path.touch()
                 return item
@@ -312,7 +320,7 @@ def generate_flower(parameters: dict) -> dict:
                 'validation': {'scope': 'MuJoCo model compile; gait validation is separate', 'nq': 25, 'nv': 24, 'actuators': 18, 'hingeJoints': 18, 'feet': 6},
                 'warnings': ['Custom morphology; structural masses and controller gains are engineering assumptions.'],
                 'assetSha256': {name: sha256(generated / name) for name in names}}
-            (generated / 'manifest.json').write_text(json.dumps(item, ensure_ascii=False, indent=2) + '\n')
+            (generated / 'manifest.json').write_text(json.dumps(item, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             for path in list(generated.iterdir()):
                 if path.name not in names + ['manifest.json']:
                     if path.is_dir(): shutil.rmtree(path)
@@ -353,7 +361,7 @@ def read_training_json(path: Path, maximum: int = 2 * 1024 * 1024) -> dict | Non
     try:
         if not path.is_file() or path.is_symlink() or path.stat().st_size > maximum:
             return None
-        value = json.loads(path.read_text())
+        value = json.loads(path.read_text(encoding='utf-8'))
         return value if isinstance(value, dict) else None
     except (OSError, ValueError, UnicodeError, RecursionError):
         return None
@@ -720,7 +728,7 @@ def main():
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
     prepared = catalog()
-    (SERVICE / 'catalog.json').write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + '\n')
+    (SERVICE / 'catalog.json').write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if args.prepare:
         print(json.dumps(prepared, ensure_ascii=False, indent=2))
         return
